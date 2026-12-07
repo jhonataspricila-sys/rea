@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Loja</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Loja de Jogos</h1>
+    <p>Pagamento via Pix. Entrega automática após aprovação.</p>
+  </header>
+
+  <main id="catalog" class="grid"></main>
+
+  <dialog id="checkout">
+    <form method="dialog" id="form">
+      <h2 id="pname">—</h2>
+      <p id="pprice" class="price">—</p>
+      <label>Seu nome
+        <input name="customerName" required minlength="2" />
+      </label>
+      <label>Email (opcional)
+        <input name="customerEmail" type="email" />
+      </label>
+      <div class="actions">
+        <button value="cancel" formnovalidate>Cancelar</button>
+        <button id="pay" value="pay">Gerar Pix</button>
+      </div>
+    </form>
+
+    <section id="pix" hidden>
+      <h3>Pague com Pix</h3>
+      <img id="pixImg" alt="QR Code Pix" />
+      <label>Pix copia-e-cola
+        <textarea id="pixCode" readonly rows="4"></textarea>
+      </label>
+      <button id="copy">Copiar código</button>
+      <p id="status">Aguardando pagamento…</p>
+    </section>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

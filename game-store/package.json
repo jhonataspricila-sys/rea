@@ -1,0 +1,22 @@
+{
+  "name": "game-store",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Loja de produtos digitais de jogos com Pix via Efí e notificação no WhatsApp.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "qrcode-terminal": "^0.12.0",
+    "sdk-node-apis-efi": "^1.2.19",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}

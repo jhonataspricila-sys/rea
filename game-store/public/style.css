@@ -1,0 +1,99 @@
+:root {
+  --bg: #0e0f13;
+  --card: #171922;
+  --text: #e8eaf1;
+  --muted: #9aa3b2;
+  --accent: #6ee7b7;
+  --accent-ink: #052e1d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+header {
+  padding: 32px 20px;
+  text-align: center;
+  border-bottom: 1px solid #22242e;
+}
+header h1 { margin: 0 0 4px; font-size: 28px; }
+header p { margin: 0; color: var(--muted); }
+
+.grid {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+  max-width: 1040px;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+.card {
+  background: var(--card);
+  border: 1px solid #22242e;
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card h3 { margin: 0; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); min-height: 3em; }
+.card .price { font-size: 20px; font-weight: 700; color: var(--accent); }
+.card button, #form button#pay, #copy {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.card button:hover { filter: brightness(1.05); }
+
+dialog {
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  padding: 22px;
+  max-width: 420px;
+  width: 92vw;
+}
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog label { display: block; margin: 10px 0; color: var(--muted); }
+dialog input, dialog textarea {
+  width: 100%;
+  background: #0e0f13;
+  color: var(--text);
+  border: 1px solid #2a2d38;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 4px;
+  font: inherit;
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.actions button[value="cancel"] {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid #2a2d38;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+#pix img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  margin: 10px auto;
+  background: #fff;
+  border-radius: 10px;
+}
+#status { text-align: center; color: var(--muted); }
+#status.paid { color: var(--accent); font-weight: 700; }
